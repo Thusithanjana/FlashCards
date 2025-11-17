@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Card Trainer</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #1f2937, #0f766e);
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.15);
+      --card-front: #111827;
+      --card-back: #f97316;
+      --text-light: #f9fafb;
+      --text-muted: #9ca3af;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --radius-xl: 1.5rem;
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-light);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app {
+      max-width: 1200px;
+      width: 100%;
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.12), transparent 50%),
+        rgba(15, 23, 42, 0.9);
+      border-radius: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      padding: 1.5rem 1.75rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(16px);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    header h1 span.logo-dot {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 999px;
+      background: conic-gradient(from 180deg, #f97316, #fbbf24, #38bdf8, #a855f7, #f97316);
+      box-shadow: 0 0 16px rgba(248, 250, 252, 0.7);
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .layout {
+      display: flex;
+      flex: 1;
+      gap: 1.25rem;
+      min-height: 0;
+    }
+
+    /* Question list */
+    aside.question-list {
+      width: 30%;
+      min-width: 220px;
+      max-width: 260px;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.7);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .question-list-header h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: #e5f2ff;
+    }
+
+    ul#questionList {
+      list-style: none;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.9) transparent;
+      flex: 1;
+    }
+
+    ul#questionList::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ul#questionList::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.8);
+      border-radius: 999px;
+    }
+
+    .question-item {
+      font-size: 0.9rem;
+      padding: 0.6rem 0.65rem;
+      border-radius: 0.75rem;
+      margin-bottom: 0.2rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      background: transparent;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform 0.18s ease,
+        color var(--transition-fast);
+    }
+
+    .question-item:hover {
+      background: rgba(15, 23, 42, 0.98);
+      border-color: rgba(148, 163, 184, 0.7);
+      transform: translateY(-1px);
+      color: #e5e7eb;
+    }
+
+    .question-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(251, 191, 36, 0.9);
+      color: #fefce8;
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+    }
+
+    /* Card area */
+    .card-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      padding: 0.75rem;
+    }
+
+    .card-scene {
+      width: 100%;
+      max-width: 700px;
+      aspect-ratio: 16 / 9;
+      perspective: 1600px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+      cursor: pointer;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.55);
+    }
+
+    .card:hover {
+      transform: translateY(-4px) rotateX(1.5deg) rotateY(0.5deg);
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.6rem 2rem;
+    }
+
+    .card-front {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), transparent 60%),
+        var(--card-front);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .card-back {
+      background: radial-gradient(circle at top right, rgba(254, 249, 195, 0.45), transparent 60%),
+        var(--card-back);
+      border: 1px solid rgba(251, 191, 36, 0.9);
+      transform: rotateY(180deg);
+      color: #111827;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.8);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-back .card-label {
+      color: rgba(22, 30, 46, 0.8);
+    }
+
+    .card-content {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-height: 70%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.8) transparent;
+    }
+
+    .card-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .card-content::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.9);
+      border-radius: 999px;
+    }
+
+    .hint-row {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-back .hint-row {
+      color: rgba(31, 41, 55, 0.8);
+    }
+
+    .hint-pill {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      font-size: 0.75rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+    }
+
+    .shuffle-btn {
+      border: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at top left, #f97316, #fbbf24);
+      color: #111827;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 14px 30px rgba(248, 250, 252, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .shuffle-btn span.icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+    }
+
+    .shuffle-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 40px rgba(248, 250, 252, 0.3);
+    }
+
+    .shuffle-btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      justify-content: center;
+    }
+
+    .next-btn {
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(31, 41, 55, 1);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.9);
+    }
+
+    .next-btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+    }
+
+    /* Mobile layout */
+    @media (max-width: 768px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .app {
+        padding: 1rem;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .layout {
+        flex-direction: column;
+      }
+
+      aside.question-list {
+        width: 100%;
+        max-width: none;
+        order: 2;
+        margin-top: 0.75rem;
+      }
+
+      .card-area {
+        order: 1;
+      }
+
+      .card-scene {
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+      }
+
+      .card-face {
+        padding: 1.2rem 1.1rem;
+      }
+
+      .card-content {
+        font-size: 0.98rem;
+      }
+
+      .shuffle-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1><span class="logo-dot"></span>Flash Card Trainer</h1>
+      <div class="subtitle">Tap a question, flip the card, and test your memory.</div>
+    </header>
+
+    <main class="layout">
+      <aside class="question-list">
+        <div class="question-list-header">
+          <h2>Questions</h2>
+          <span class="count-pill" id="countPill">0 cards</span>
+        </div>
+        <ul id="questionList"></ul>
+      </aside>
+
+      <section class="card-area">
+        <div class="card-scene">
+          <div id="card" class="card" aria-label="Flash card" role="button" tabindex="0">
+            <div class="card-face card-front">
+              <div class="card-label">Question</div>
+              <div class="card-content" id="cardQuestion">Loading question...</div>
+              <div class="hint-row">
+                <span class="hint-pill">Tap card to reveal answer</span>
+                <span class="badge" id="cardIndexLabel">Card 1 / 1</span>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-label">Answer</div>
+              <div class="card-content" id="cardAnswer">Answer will appear here.</div>
+              <div class="hint-row">
+                <span class="hint-pill">Tap card to go back</span>
+                <span class="badge">Keep practicing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="nextBtn" class="next-btn" type="button">
+            Next Card ▷
+          </button>
+          <button id="shuffleBtn" class="shuffle-btn" type="button">
+            <span class="icon">&#x21BB;</span>
+            Shuffle Questions
+          </button>
+        </div>
+        <div class="meta-row">
+          <span>Click a question on the left to jump to it.</span>
+          <span><span style="width:8px;height:8px;border-radius:999px;background:#22c55e;display:inline-block"></span> Offline-ready</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Fallback card data if cards.json is missing or invalid
+    const fallbackCards = [
+      {
+        "Question": "What is the main topic of this PhD research?",
+        "Answer": "Designing personalized AR-HMD interfaces to support recognition skill development and cognitive performance in pre-hospital emergency health care training."
+      },
+      {
+        "Question": "What is Situational Awareness (SA)?",
+        "Answer": "Situational Awareness is a three-level process for understanding dynamic environments: perceiving cues, comprehending their meaning, and projecting future states."
+      },
+      {
+        "Question": "What is Level 1 of Situational Awareness?",
+        "Answer": "Level 1, Perception, is accurately recognizing and gathering critical cues from the environment and filtering relevant from irrelevant information."
+      }
+    ];
+
+    let cards = [];
+    let currentIndex = 0;
+
+    const questionListEl = document.getElementById('questionList');
+    const cardEl = document.getElementById('card');
+    const cardQuestionEl = document.getElementById('cardQuestion');
+    const cardAnswerEl = document.getElementById('cardAnswer');
+    const cardIndexLabelEl = document.getElementById('cardIndexLabel');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const countPillEl = document.getElementById('countPill');
+
+    async function loadCards() {
+      try {
+        const response = await fetch('cards.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error('cards.json not found');
+        }
+        const json = await response.json();
+        if (!Array.isArray(json) || json.length === 0) {
+          throw new Error('cards.json invalid format');
+        }
+        cards = json;
+      } catch (err) {
+        console.warn('Using fallback cards because cards.json could not be loaded:', err.message);
+        cards = fallbackCards;
+      }
+
+      updateCount();
+      renderQuestionList();
+      setCurrentCard(0);
+    }
+
+    function updateCount() {
+      const count = cards.length;
+      countPillEl.textContent = count === 1 ? '1 card' : `${count} cards`;
+    }
+
+    function renderQuestionList() {
+      questionListEl.innerHTML = '';
+      cards.forEach((card, index) => {
+        const li = document.createElement('li');
+        li.className = 'question-item';
+        li.textContent = card.Question || `Card ${index + 1}`;
+        if (index === currentIndex) {
+          li.classList.add('active');
+        }
+        li.addEventListener('click', () => {
+          setCurrentCard(index);
+        });
+        questionListEl.appendChild(li);
+      });
+    }
+
+    function setCurrentCard(index) {
+      if (index < 0 || index >= cards.length) return;
+      currentIndex = index;
+      const cardData = cards[currentIndex];
+      cardQuestionEl.textContent = cardData.Question || 'Untitled question';
+      cardAnswerEl.textContent = cardData.Answer || 'No answer provided.';
+      cardEl.classList.remove('flipped');
+      cardIndexLabelEl.textContent = `Card ${currentIndex + 1} / ${cards.length}`;
+
+      // Update active state in question list
+      const items = questionListEl.querySelectorAll('.question-item');
+      items.forEach((item, i) => {
+        item.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function handleNext() {
+      if (!cards.length) return;
+      currentIndex = (currentIndex + 1) % cards.length;
+      setCurrentCard(currentIndex);
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function handleShuffle() {
+      if (!cards.length) return;
+      const iconSpan = shuffleBtn.querySelector('.icon');
+      iconSpan.style.transition = 'transform 0.4s ease';
+      iconSpan.style.transform = 'rotate(360deg)';
+      setTimeout(() => {
+        iconSpan.style.transform = 'rotate(0deg)';
+      }, 400);
+
+      shuffleArray(cards);
+      currentIndex = 0;
+      renderQuestionList();
+      setCurrentCard(0);
+    }
+
+    function toggleFlip() {
+      cardEl.classList.toggle('flipped');
+    }
+
+    // Event listeners
+    cardEl.addEventListener('click', toggleFlip);
+    cardEl.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    shuffleBtn.addEventListener('click', handleShuffle);
+    nextBtn.addEventListener('click', handleNext);
+
+    document.addEventListener('DOMContentLoaded', loadCards);
+  </script>
+</body>
+</html>

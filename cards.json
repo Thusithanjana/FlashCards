@@ -1,0 +1,146 @@
+[
+  {
+    "Question": "What is the main topic of this PhD research?",
+    "Answer": "Designing personalized AR-HMD interfaces to support recognition skill development and cognitive performance in pre-hospital emergency health care training."
+  },
+  {
+    "Question": "What is the core problem faced by novice paramedics that this research addresses?",
+    "Answer": "Novice paramedics often misinterpret or overlook critical and evolving cues and struggle to maintain good situation awareness, especially because current manikin-based training lacks realism and temporal dynamics."
+  },
+  {
+    "Question": "What gap exists between novice and expert paramedics that motivates this research?",
+    "Answer": "There is a gap between novice capabilities and the rapid, experience-driven decision-making of expert paramedics, which current training does not adequately bridge."
+  },
+  {
+    "Question": "What is RQ1 of this research?",
+    "Answer": "RQ1: How can Augmented Reality be integrated into paramedic scenario-based simulations to enhance situation awareness among novice paramedics compared to experts?"
+  },
+  {
+    "Question": "What is RQ2 of this research?",
+    "Answer": "RQ2: How can Cognitive Task Analysis methods be used to elicit expert paramedics’ mental models for cue recognition and interpretation to inform the design of AR interfaces?"
+  },
+  {
+    "Question": "What is RQ3 of this research?",
+    "Answer": "RQ3: How can Augmented Reality interfaces be designed to represent the temporal dynamics of patient and environmental cues in paramedic simulations?"
+  },
+  {
+    "Question": "What is RQ4 of this research?",
+    "Answer": "RQ4: How can novice interactions within AR-integrated simulations be analysed to identify deficiencies in the skills required for time-pressured emergency situations?"
+  },
+  {
+    "Question": "What is RQ5 of this research?",
+    "Answer": "RQ5: How can the effectiveness of AR-based training be evaluated in terms of novice paramedics’ situation awareness and decision-making performance in realistic scenarios?"
+  },
+  {
+    "Question": "What is Expertise?",
+    "Answer": "Expertise develops as practitioners adapt to the challenges of their domain, shaping how they structure knowledge and process information to handle situations more effectively."
+  },
+  {
+    "Question": "How do expert mental models differ from those of nonexperts?",
+    "Answer": "Experts’ mental models reflect fundamental principles of the domain, include broader causal relationships, support functional analysis of situations, and enable better anticipation and inference than nonexperts’ models."
+  },
+  {
+    "Question": "Why is deep conceptual knowledge important for expertise?",
+    "Answer": "Deep conceptual knowledge underpins experts’ ability to detect and use cues, think strategically, and understand the overall situation, enabling high-level decision-making."
+  },
+  {
+    "Question": "What is the impact of high turnover among EMT workers on expertise?",
+    "Answer": "High turnover among EMT workers deprives units of accumulated expertise and reinforces the need for more research on paramedic cognition."
+  },
+  {
+    "Question": "What is Situational Awareness (SA)?",
+    "Answer": "Situational Awareness is a three-level process for understanding dynamic environments: perceiving cues, comprehending their meaning, and projecting future states."
+  },
+  {
+    "Question": "What is Level 1 of Situational Awareness?",
+    "Answer": "Level 1, Perception, is accurately recognizing and gathering critical cues from the environment and filtering relevant from irrelevant information."
+  },
+  {
+    "Question": "What is Level 2 of Situational Awareness?",
+    "Answer": "Level 2, Comprehension, is integrating and understanding the meaning of perceived cues to form a holistic mental model of what is happening and why."
+  },
+  {
+    "Question": "What is Level 3 of Situational Awareness?",
+    "Answer": "Level 3, Projection, is using the mental model to anticipate future events and outcomes, predicting what is likely to happen next."
+  },
+  {
+    "Question": "How does good Situational Awareness support System 1 thinking?",
+    "Answer": "Good Situational Awareness provides a robust mental model that allows fast, intuitive System 1 thinking to recognize patterns and generate effective decisions without heavy System 2 analysis."
+  },
+  {
+    "Question": "What is cognitive load?",
+    "Answer": "Cognitive load is the amount of mental effort required to perform a task."
+  },
+  {
+    "Question": "What is serious game design?",
+    "Answer": "Serious game design is the creation of interactive, play-based experiences whose primary purpose is education, health, or training rather than pure entertainment."
+  },
+  {
+    "Question": "What is meant by situated practice?",
+    "Answer": "Situated practice is learning or work grounded in real-world contexts, emphasizing practical experience, environmental context, and collaboration within a community of practice."
+  },
+  {
+    "Question": "What is a causal relationship?",
+    "Answer": "A causal relationship is a connection between two variables where one influences or causes a change in the other."
+  },
+  {
+    "Question": "What is a quasi-experimental design?",
+    "Answer": "A quasi-experimental design investigates causal relationships by studying the effects of an intervention without random assignment, often using pre-existing groups."
+  },
+  {
+    "Question": "What is the Igroup Presence Questionnaire (IPQ)?",
+    "Answer": "The Igroup Presence Questionnaire is a scale used to measure the sense of presence experienced in a virtual environment."
+  },
+  {
+    "Question": "What is ANOVA (Analysis of Variance)?",
+    "Answer": "ANOVA is a statistical method for determining whether there are significant differences between the means of three or more groups by comparing between-group and within-group variation."
+  },
+  {
+    "Question": "What is a Randomized Controlled Trial (RCT)?",
+    "Answer": "An RCT is a gold-standard experiment that evaluates an intervention by randomly assigning participants to an experimental group that receives the intervention or a control group that receives a placebo or standard treatment."
+  },
+  {
+    "Question": "What are the four types of analytics often used in learning analytics?",
+    "Answer": "The four types are descriptive analytics (what happened), diagnostic analytics (why it happened), predictive analytics (what will happen), and prescriptive analytics (what should be done)."
+  },
+  {
+    "Question": "How do learning analytics techniques range in complexity?",
+    "Answer": "They range from simple dashboards and visualizations to advanced predictive modelling and AI-driven feedback systems."
+  },
+  {
+    "Question": "What are mental models?",
+    "Answer": "Mental models consist of both information and the way we structure, organize, and encode that information to create meaning for ourselves."
+  },
+  {
+    "Question": "Why is transferring meaning harder than transferring information?",
+    "Answer": "Information can be transmitted directly, but meaning must be built by each person through their own mental models, making it harder to transfer."
+  },
+  {
+    "Question": "What does the DSRP framework stand for?",
+    "Answer": "DSRP stands for Distinctions, Systems, Relationships, and Perspectives, and is used to analyze and understand complex issues."
+  },
+  {
+    "Question": "What four questions help apply the DSRP framework?",
+    "Answer": "The four questions are: What distinctions am I making? What are its parts? What relationships am I not seeing? What different perspectives could I take?"
+  },
+  {
+    "Question": "How does continuous use of DSRP questions help thinking?",
+    "Answer": "Regularly asking the DSRP questions increases awareness of how you structure your thinking, leading to better understanding and problem-solving."
+  },
+  {
+    "Question": "What is the Critical Decision Method (CDM)?",
+    "Answer": "The CDM is a retrospective interview strategy that uses cognitive probes on real, non-routine events requiring expert decision-making, using a semi-structured format to explore the decision process."
+  },
+  {
+    "Question": "What is cybernetics?",
+    "Answer": "Cybernetics is the transdisciplinary study of control and communication in systems, focusing on how they use feedback to self-regulate and achieve goals."
+  },
+  {
+    "Question": "How does ASiT define simulation?",
+    "Answer": "ASiT defines simulation as any activity that imitates a system or environment with the aim of assessing, informing, and modifying behaviour."
+  },
+  {
+    "Question": "What is bounded rationality?",
+    "Answer": "Bounded rationality is the idea that human decision-making is limited by cognitive capacity, available information, and time, so people tend to make satisficing (good enough) decisions rather than perfectly optimal ones."
+  }
+]
